@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className="js"</script>
+<title>Apply · Remote closing roles · Learn Sales</title><meta name="description" content="Apply for a remote closing seat with Learn Sales. Tell us where you're at. If it's a fit, we'll get you on a call and into an A+ offer.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../spotlight.css">
+<script src="../spotlight.js" defer></script>
+</head>
+<body>
+<div class="stage" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="row">
+        <span class="wordmark">LEARN<span>SALES</span></span>
+        <span class="badge"><span class="dot"></span>Applications open</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow r">The next step</span>
+        <h1 class="r">Apply for a remote closing seat.</h1>
+        <p class="lead r">If the masterclass landed, this is the next step. Tell us where you're at. If it's a fit, we'll get you on a call and into an <span class="hl">A+ offer</span>.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="apply" style="padding-top:0">
+      <div class="wrap">
+        <form class="panel form-card r" id="applyForm">
+          <div class="fc-title">Apply to Learn Sales</div>
+          <div class="fc-sub">Takes 60 seconds</div>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          </div>
+          <div class="field">
+            <label for="offer">The offer you're closing now (or want to)</label>
+            <input id="offer" name="offer" type="text" placeholder="e.g. high-ticket coaching, SaaS, agency" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Submit application <span class="ar">→</span></button>
+          <p class="form-note">We review every application. If it's a fit, you'll get a call invite.</p>
+        </form>
+
+        <div class="panel form-card r" id="applyDone" style="display:none;text-align:center">
+          <div class="tick" style="width:64px;height:64px;margin-bottom:20px">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="fc-title">Application received.</div>
+          <p class="form-note" style="margin-top:10px">Check your inbox. If it's a fit, we'll send a call invite within 48 hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="sec-tight">
+      <div class="wrap">
+        <div class="stats r">
+          <div class="panel stat"><div class="v num">$30K</div><div class="k">First commission check</div></div>
+          <div class="panel stat"><div class="v num">1 of 5,000</div><div class="k">Applicants hired</div></div>
+          <div class="panel stat"><div class="v num">300+</div><div class="k">Reps placed</div></div>
+          <div class="panel stat"><div class="v num">$10k/mo+</div><div class="k">Rep earnings</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="wordmark">LEARN<span>SALES</span></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.12});
+  document.querySelectorAll(".r,.stat").forEach(function(el){io.observe(el);});
+
+  var form=document.getElementById("applyForm"), done=document.getElementById("applyDone");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    form.style.display="none";
+    done.style.display="block";
+    done.classList.add("in");
+    done.scrollIntoView({block:"center",behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>

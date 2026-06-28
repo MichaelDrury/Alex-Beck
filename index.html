@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>document.documentElement.className="js"</script>
+<title>For Alex Beck</title>
+<meta name="description" content="I built a one-to-many funnel for Learn Sales before you replied. The video explains everything. Sample deliverables inside." />
+<meta name="theme-color" content="#0B0C0E" />
+
+<!-- link preview (DM unfurl) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="For Alex Beck" />
+<meta property="og:description" content="I spent the last few days building something for Learn Sales. A personal message and the sample deliverables are inside." />
+<meta property="og:image" content="og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="For Alex Beck" />
+<meta name="twitter:description" content="A one-to-many funnel for Learn Sales, already built. A personal message inside." />
+<meta name="twitter:image" content="og.png" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;450;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- Calendly (widget script + css lazy-loaded on first interaction) -->
+<link rel="preconnect" href="https://assets.calendly.com" />
+<link rel="preconnect" href="https://calendly.com" />
+
+<style>
+/* ============================================================
+   GRAPHITE — pure-ink monochrome system (LOCKED). No accent.
+   Depth via tone: ink -> carbon -> graphite -> steel.
+   8px spacing grid · one radius · three type sizes.
+   ============================================================ */
+:root{
+  --ink:#0B0C0E;       /* page base */
+  --carbon:#16181C;    /* sections / hero panel */
+  --graphite:#20242A;  /* cards / specimen tiles */
+  --steel:#2E343C;     /* hairlines, dividers */
+  --ash:#8B919B;       /* muted text, labels, index marks */
+  --bone:#F3F1EC;      /* primary text + primary CTA fill */
+
+  --hair:rgba(243,241,236,.10);   /* steel hairline as rgba for crisp 1px */
+  --hair-soft:rgba(243,241,236,.06);
+
+  --r:12px;            /* one radius everywhere */
+  --gut:24px;          /* base gutter (8 grid) */
+  --maxw:1080px;
+  --card:264px;        /* identical card width across all 4 groups */
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  --fs-1:clamp(15px,1.4vw,17px);   /* body */
+  --fs-2:clamp(22px,3.4vw,30px);   /* section / sub display */
+  --fs-3:clamp(30px,5.6vw,52px);   /* hero display */
+
+  --display:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--bone);
+  font-family:var(--body);font-size:var(--fs-1);line-height:1.6;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;position:relative;min-height:100vh;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--bone);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px;border-radius:4px}
+
+/* film grain — atmosphere over the ink (disabled under reduced-motion) */
+.grain{
+  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+/* single hero spotlight — the only glow on the page */
+.spot{
+  position:absolute;top:-180px;left:50%;transform:translateX(-50%);
+  width:min(1000px,128vw);height:640px;z-index:0;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(243,241,236,.17), rgba(243,241,236,0) 68%);
+}
+
+.shell{position:relative;z-index:2}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+
+/* ---------- type ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ash);
+}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:var(--fs-3);font-weight:600}
+h2{font-size:var(--fs-2)}
+.muted{color:var(--ash)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:-.01em;
+  height:56px;padding:0 28px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;
+  transition:transform .4s var(--ease),background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease);
+}
+/* the single high-contrast moment */
+.btn-primary{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn-primary:hover{transform:translateY(-2px);background:#fff}
+.btn-ghost{background:transparent;color:var(--bone);border:1px solid var(--steel)}
+.btn-ghost:hover{background:var(--carbon);border-color:var(--ash)}
+.btn .ar{transition:transform .4s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+
+/* pop-down button — invites the scroll to the deliverables */
+.btn-down{
+  position:relative;height:52px;padding:0 14px 0 24px;gap:14px;
+  background:rgba(243,241,236,.04);color:var(--bone);
+  border:1px solid var(--hair);border-radius:999px;overflow:hidden;
+}
+.btn-down::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(243,241,236,.10),rgba(243,241,236,0));
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.btn-down:hover{transform:translateY(-2px);border-color:var(--ash);background:rgba(243,241,236,.07)}
+.btn-down:hover::before{opacity:1}
+.btn-down .bd-label{position:relative;z-index:1}
+.btn-down .bd-arrow{
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;background:var(--bone);color:var(--ink);
+  transition:transform .4s var(--ease);animation:bdbob 2.2s var(--ease) infinite;
+}
+.btn-down:hover .bd-arrow{transform:translateY(2px)}
+@keyframes bdbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ============================================================
+   HERO (centered, symmetrical)
+   ============================================================ */
+.hero{position:relative;text-align:center;padding:60px 0 56px}
+/* hero eyebrow — mono kicker flanked by hairlines, echoes the deliverables group-head */
+.hero .eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+.hero-eyebrow .hl{height:1px;width:34px;background:var(--steel)}
+.hero h1{
+  font-size:clamp(15px,4.05vw,47px);
+  font-weight:700;letter-spacing:-.026em;line-height:1.06;
+  max-width:24em;margin:0 auto 36px;
+  text-wrap:balance;
+  /* quiet dimensional sheen — light from above, bone not metal, no bloom */
+  background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EC 52%,#D9D6CE 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  /* legibility shadow only — quiet-luxury, no luminous halo */
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));
+}
+/* the money figure: the single brightest point + a hairline underline that draws in */
+.hero h1 .money{
+  position:relative;
+  -webkit-text-fill-color:#FFFFFF;color:#FFFFFF;
+}
+.hero h1 .money::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.04em;height:1.5px;
+  background:linear-gradient(90deg,rgba(243,241,236,.22),var(--bone) 20%,var(--bone) 80%,rgba(243,241,236,.22));
+  transform:scaleX(1);transform-origin:left;
+  transition:transform .9s var(--ease) .25s;
+}
+.js .hero h1 .money::after{transform:scaleX(0)}
+.hero h1.in .money::after{transform:scaleX(1)}
+
+/* default (mobile/tablet): balanced 3-line wrap, no forced breaks */
+.hero h1 .brk{display:none}
+/* wide screens: forced descending slope — line 1 longest, centered inverted triangle */
+@media(min-width:1280px){
+  .hero .wrap{max-width:1360px}
+  .hero h1{max-width:none;text-wrap:normal}
+  .hero h1 .brk{display:inline}
+}
+
+/* video centerpiece — clean floating glass panel (Apple-style) */
+.loom{
+  position:relative;width:100%;max-width:880px;margin:0 auto 44px;
+  background:var(--ink);border:1px solid var(--steel);border-radius:var(--r);overflow:hidden;
+  /* top-edge light from above + deep grounded drop = it floats */
+  box-shadow:inset 0 1px 0 var(--hair), 0 36px 90px -34px rgba(0,0,0,.85);
+}
+.loom-stage{position:relative;aspect-ratio:16/9;background:var(--ink)}
+.loom-stage wistia-player{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.hero-cta{display:flex;justify-content:center}
+
+/* ---------- hero "swing-in" — two color photo cards swing into the screen, then swing out ---------- */
+.hero-figs{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;perspective:1700px}
+.fig{position:absolute;top:50%;width:212px;border-radius:14px;overflow:hidden;opacity:0;
+  background:var(--graphite);border:1px solid rgba(243,241,236,.16);
+  box-shadow:0 34px 70px -22px rgba(0,0,0,.78);transform-style:preserve-3d;backface-visibility:hidden}
+.fig img{display:block;width:100%;height:auto}        /* full colour */
+.fig-1{left:max(16px,calc(50% - 648px));transform-origin:left center;animation:swingL 1.8s var(--ease) forwards}
+.fig-2{right:max(16px,calc(50% - 648px));transform-origin:right center;animation:swingR 1.8s var(--ease) forwards}
+/* slightly tilted → rotate into the screen → hold → swing back out */
+@keyframes swingL{
+  0%  {opacity:0;transform:translateY(-50%) translateX(-70px) rotateY(62deg) rotate(-11deg)}
+  26% {opacity:1;transform:translateY(-50%) translateX(0)     rotateY(9deg)  rotate(-5deg)}
+  60% {opacity:1;transform:translateY(-50%) translateX(0)     rotateY(9deg)  rotate(-5deg)}
+  100%{opacity:0;transform:translateY(-50%) translateX(-70px) rotateY(62deg) rotate(-11deg)}
+}
+@keyframes swingR{
+  0%  {opacity:0;transform:translateY(-50%) translateX(70px)  rotateY(-62deg) rotate(11deg)}
+  26% {opacity:1;transform:translateY(-50%) translateX(0)     rotateY(-9deg)  rotate(5deg)}
+  60% {opacity:1;transform:translateY(-50%) translateX(0)     rotateY(-9deg)  rotate(5deg)}
+  100%{opacity:0;transform:translateY(-50%) translateX(70px)  rotateY(-62deg) rotate(11deg)}
+}
+@media(max-width:1023px){ .hero-figs{display:none} }                 /* clean hero on narrow / mobile */
+
+/* hairline rule between sections */
+.rule{height:1px;background:var(--hair);max-width:var(--maxw);margin-inline:auto}
+
+/* ============================================================
+   DELIVERABLES — specimen gallery
+   ============================================================ */
+.deliv{padding:60px 0 68px;text-align:center}
+.deliv > .wrap > .eyebrow{display:block;margin-bottom:16px}
+.deliv h2{margin-bottom:40px}
+.deliv .sub{color:var(--ash);max-width:46ch;margin:0 auto 48px}
+
+.group{margin-bottom:44px}
+.group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px}
+.group-head .gl{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.group-head .gline{height:1px;width:40px;background:var(--steel)}
+.group-head .gn{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ash)}
+
+/* per-group grid — each row fills its width, no orphans */
+.row{display:grid;gap:20px;justify-content:center;justify-items:stretch}
+.row-4{grid-template-columns:repeat(4,minmax(0,1fr))}   /* Ad Creatives → one clean row */
+.row-3{grid-template-columns:repeat(3,minmax(0,1fr))}   /* Landing Pages, Sequences */
+.row-feature{grid-template-columns:minmax(0,560px)}     /* Slideshow → centered feature */
+@media(max-width:880px){ .row-4,.row-3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* identical specimen card across all four groups */
+.spec{
+  width:auto;background:var(--graphite);border:1px solid var(--steel);
+  border-radius:var(--r);padding:14px;text-align:left;cursor:pointer;position:relative;
+  transition:transform .5s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+}
+.spec:hover{transform:translateY(-6px);border-color:var(--ash)}
+.spec .idx{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ash);
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.spec .idx .dot{width:5px;height:5px;border-radius:50%;background:var(--ash)}
+
+/* uniform thumbnail frame — same ratio everywhere */
+.art{position:relative;aspect-ratio:4/3;background:var(--ink);border:1px solid var(--steel);
+  border-radius:8px;overflow:hidden}
+/* Slideshow feature card reads in its native 16:9 */
+.spec[data-art="deck"] .art{aspect-ratio:16/9}
+/* registration ticks at the art corners (print-proof device) */
+.art .tick{position:absolute;width:8px;height:8px;border:1px solid var(--ash);opacity:.4;z-index:3}
+.art .tick.tl{top:7px;left:7px;border-right:0;border-bottom:0}
+.art .tick.tr{top:7px;right:7px;border-left:0;border-bottom:0}
+.art .tick.bl{bottom:7px;left:7px;border-right:0;border-top:0}
+.art .tick.br{bottom:7px;right:7px;border-left:0;border-top:0}
+.art .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+/* carousel card: feature the hook headline, and flag it as a multi-slide set */
+.spec[data-art="carousel"] .shot{object-position:top center}
+.art .cdots{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;gap:5px;justify-content:center}
+.art .cdots b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+.art .cdots b.on{background:#fff}
+/* ---- Google-Doc specimen (Selfie ad — direct-to-camera script) ---- */
+.gdoc{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:#202124;text-align:left;background:#fff}
+.gdoc .gd-h{font-weight:700}
+.gdoc .gd-meta{color:#5f6368}                       /* email subject / preview lines */
+.gdoc .gd-hr{border:0;border-top:1px solid #d9dce0} /* divider between emails */
+.gdoc .gd-list{margin:0;padding-left:1.35em}
+.gdoc p{margin:0}
+/* card: a white doc page showing the opening, clipped with a soft fade to white */
+.art.art-doc{background:#fff}
+.art.art-doc .tick{opacity:.18}
+.art.art-doc .gdoc{position:absolute;inset:0;padding:16px 17px 0;overflow:hidden;z-index:1;
+  font-size:8px;line-height:1.5}
+.art.art-doc .gdoc .gd-h{font-size:8px;margin:0 0 5px}
+.art.art-doc .gdoc .gd-meta{margin:0 0 6px;line-height:1.4}
+.art.art-doc .gdoc .gd-hr{margin:9px 0}
+.art.art-doc .gdoc .gd-list{margin:0 0 6px}
+.art.art-doc .gdoc li{margin:0 0 2px}
+.art.art-doc .gdoc p{margin:0 0 6px}
+.art.art-doc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:2;
+  pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+
+.spec .meta{margin-top:10px}
+.spec .name{font-family:var(--display);font-weight:500;font-size:15px;color:var(--bone)}
+.spec .closer{margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ash);display:inline-flex;align-items:center;gap:6px;
+  transition:color .35s,gap .35s var(--ease)}
+.spec:hover .closer{color:var(--bone);gap:9px}
+
+/* ---- specimen artwork (CSS-drawn, monochrome placeholders) ---- */
+.mock{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;z-index:1}
+.ln{height:5px;border-radius:3px;background:var(--steel)}
+.ln.b{background:var(--ash);opacity:.55}
+.ln.bone{background:var(--bone);opacity:.85}
+.w90{width:90%}.w70{width:70%}.w55{width:55%}.w40{width:40%}.w30{width:30%}
+.gap{flex:1}
+.chip{height:14px;border-radius:7px;background:var(--bone);opacity:.9;width:55%}
+.frame{flex:1;border:1px solid var(--steel);border-radius:6px;display:grid;place-items:center;position:relative}
+.tri{width:0;height:0;border-left:11px solid var(--ash);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.subject{width:46%;aspect-ratio:1;border-radius:50%;background:var(--steel);align-self:center;margin-top:auto;margin-bottom:auto}
+.stack{position:relative;flex:1}
+.stack i{position:absolute;inset:14% 18%;border:1px solid var(--steel);border-radius:6px;background:var(--graphite)}
+.stack i:nth-child(1){transform:translate(-9px,-7px)}
+.stack i:nth-child(2){transform:translate(0,0)}
+.stack i:nth-child(3){transform:translate(9px,7px);border-color:var(--ash)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.dots b{width:5px;height:5px;border-radius:50%;background:var(--steel)}
+.dots b.on{background:var(--bone)}
+.check{width:30px;height:30px;border-radius:50%;border:1px solid var(--ash);display:grid;place-items:center;align-self:center;margin:auto}
+.rows{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.mailrow{display:flex;gap:8px;align-items:center}
+.mailrow .av{width:14px;height:14px;border-radius:4px;background:var(--steel);flex:none}
+.mailrow .ml{flex:1;display:flex;flex-direction:column;gap:4px}
+.barwrap{display:flex;align-items:flex-end;gap:6px;height:42%;margin-top:auto}
+.barwrap i{flex:1;background:var(--steel);border-radius:3px 3px 0 0}
+.barwrap i.hi{background:var(--bone);opacity:.85}
+.slidehdr{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.slidehdr .sq{width:10px;height:10px;border:1px solid var(--ash)}
+
+/* ============================================================
+   BOOKING
+   ============================================================ */
+.book{padding:88px 0 40px;text-align:center}
+.book .eyebrow{display:block;margin-bottom:16px}
+.book h2{margin-bottom:36px}
+.book .sub{color:var(--ash);max-width:42ch;margin:0 auto 40px}
+.cred{margin-top:40px;color:var(--ash);font-size:13px}
+.cred b{color:var(--bone);font-weight:500}
+
+.foot{padding:48px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;
+  border-top:1px solid var(--hair);color:var(--ash)}
+.foot .fm{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.foot .fn{margin-top:10px;font-size:12px;opacity:.7}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(8,9,11,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:24px}
+.lb.open{display:flex}
+.lb-stage{position:relative;width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;align-items:center}
+.lb-art{width:100%;aspect-ratio:4/3;background:var(--graphite);border:1px solid var(--steel);
+  border-radius:var(--r);overflow:hidden;position:relative;opacity:0;transition:opacity .35s var(--ease)}
+.lb-art.show{opacity:1}
+.lb-art .mock{padding:30px}
+.lb-art .ln{height:8px}
+.lb-cap{margin-top:20px;text-align:center}
+.lb-cap .li{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ash)}
+.lb-cap .ln2{font-family:var(--display);font-weight:500;font-size:18px;color:var(--bone);margin-top:6px}
+/* live-page mode — Landing Pages render their real route in an iframe */
+.lb-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080A0E}
+.lb.live .lb-stage{width:min(1000px,95vw)}
+.lb.live .lb-art{aspect-ratio:auto;height:min(80vh,840px)}
+/* deck (16:9 slideshow) fills its block edge-to-edge. Size BY HEIGHT so the block is
+   always exactly 16:9 and is never flex-shrunk by the stage max-height (that shrink
+   squashed it off-ratio and produced letterbox bars). 4px iframe overscan kills any
+   sub-pixel letterbox from the 1px border. */
+.lb.live.lb-deck .lb-stage{width:auto;max-height:none}
+.lb.live.lb-deck .lb-art{aspect-ratio:16/9;width:auto;height:min(78vh,53vw,640px);flex-shrink:0;overflow:hidden}
+.lb.live.lb-deck .lb-frame{inset:auto;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px)}
+/* static ad (1:1 creative) — media mode shows the FULL square, no 4:3 crop. Sized
+   by height so the block stays exactly square and is never flex-shrunk off-ratio. */
+.lb.lb-static .lb-stage{width:auto;max-height:none}
+.lb.lb-static .lb-art{aspect-ratio:1/1;width:auto;height:min(80vh,620px);flex-shrink:0;background:var(--ink)}
+.lb.lb-static .lb-art .shot{object-fit:contain}
+/* carousel — a self-contained swipeable gallery. Each slide keeps its own baked-in dot
+   indicator + swipe hint, so the position cue ships with the artwork. Sized by height;
+   box matches the portrait slide ratio with object-fit:contain, so the taller proof/CTA
+   slides letterbox invisibly against the dark stage. */
+.lb.lb-carousel .lb-stage{width:auto;max-height:none}
+.lb.lb-carousel .lb-art{aspect-ratio:1122/1287;width:auto;height:min(82vh,760px);flex-shrink:0;background:var(--ink)}
+.lb-car{position:absolute;inset:0;overflow:hidden}
+.lb-car-track{display:flex;height:100%;will-change:transform;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.lb-car .cfig{flex:0 0 100%;height:100%;margin:0;display:flex;align-items:center;justify-content:center}
+.lb-car .cfig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+/* Google-Doc reader — the full script as a white page on the Docs gray canvas, scrollable */
+.lb.lb-script .lb-stage{width:min(840px,95vw);max-height:none}
+.lb.lb-script .lb-art{aspect-ratio:auto;height:min(86vh,900px);flex-shrink:0;overflow-y:auto;
+  background:#e8eaed;border-color:#c9ccd1}
+.lb.lb-script .gdoc{position:static;max-width:680px;margin:30px auto;padding:64px 76px;
+  border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.18);
+  font-size:15px;line-height:1.55}
+.lb.lb-script .gdoc .gd-h{font-size:15px;margin:0 0 7px}
+.lb.lb-script .gdoc .gd-h:first-child{margin-top:0}
+.lb.lb-script .gdoc .gd-meta{font-size:13px;line-height:1.5;margin:0 0 16px}
+.lb.lb-script .gdoc .gd-hr{margin:30px 0}
+.lb.lb-script .gdoc .gd-list{margin:0 0 15px}
+.lb.lb-script .gdoc li{margin:0 0 7px}
+.lb.lb-script .gdoc p{margin:0 0 15px}
+.lb.lb-script .gdoc p:last-child{margin-bottom:0}
+@media(max-width:560px){.lb.lb-script .gdoc{padding:38px 26px;margin:16px auto}}
+.lb-open{display:none;align-items:center;gap:7px;margin-top:14px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);
+  border:1px solid var(--steel);border-radius:var(--pill);padding:9px 16px;transition:border-color .3s,background .3s}
+.lb-open:hover{background:var(--carbon);border-color:var(--ash)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--steel);background:rgba(22,24,28,.7);color:var(--bone);display:grid;place-items:center;
+  cursor:pointer;transition:background .3s,border-color .3s}
+.lb-nav:hover{background:var(--graphite);border-color:var(--ash)}
+.lb-prev{left:-72px}.lb-next{right:-72px}
+.lb-close{position:fixed;top:24px;right:24px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--steel);background:rgba(22,24,28,.7);color:var(--bone);display:grid;place-items:center;cursor:pointer}
+.lb-close:hover{border-color:var(--ash)}
+.lb-count{position:fixed;top:30px;left:24px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ash)}
+@media(max-width:820px){
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-nav{background:rgba(11,12,14,.82)}
+}
+
+/* ============================================================
+   REVEAL (progressive enhancement — gated behind .js)
+   ============================================================ */
+.r{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .r{opacity:0;transform:translateY(20px)}
+.r.in{opacity:1;transform:none}
+.js .row .spec{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.row.in .spec{opacity:1;transform:none}
+.row.in .spec:nth-child(1){transition-delay:.04s}
+.row.in .spec:nth-child(2){transition-delay:.12s}
+.row.in .spec:nth-child(3){transition-delay:.20s}
+.row.in .spec:nth-child(4){transition-delay:.28s}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .grain,.spot{display:none!important}
+  .r,.spec{opacity:1!important;transform:none!important}
+  .hero-figs{display:none!important}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:520px){
+  :root{--gut:20px;--card:100%}
+  .hero{padding:64px 0 64px}
+  .hero .eyebrow{margin-bottom:24px}
+  .hero-eyebrow .hl{display:none}
+  .row,.row-4,.row-3,.row-feature{grid-template-columns:1fr;justify-items:center;gap:16px}
+  .spec{width:100%;max-width:360px}
+}
+</style>
+<!-- Wistia player (hero video) -->
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/9c7zz4iq4p.js" async type="module"></script>
+<style>wistia-player[media-id='9c7zz4iq4p']:not(:defined){background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/9c7zz4iq4p/swatch');display:block;filter:blur(5px)}</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow hero-eyebrow r"><span class="hl" aria-hidden="true"></span>For Alex Beck · Learn Sales<span class="hl" aria-hidden="true"></span></span>
+      <div class="hero-figs" aria-hidden="true">
+        <figure class="fig fig-1"><img src="/alex-photo-1.jpg" alt="" decoding="async"></figure>
+        <figure class="fig fig-2"><img src="/alex-photo-2.png" alt="" decoding="async"></figure>
+      </div>
+      <h1 class="r">I spent the last 4 days building something that could <br class="brk">add an extra <span class="money">$50-$70k/mo</span> to Learn Sales <br class="brk">selling your offer one-to-many.</h1>
+
+      <!-- Personal message video (Wistia) -->
+      <div class="loom r" id="loom" aria-label="A personal message for Alex">
+        <div class="loom-stage">
+          <wistia-player media-id="9c7zz4iq4p" aspect="1.7777777777777777"></wistia-player>
+        </div>
+      </div>
+
+      <div class="hero-cta r">
+        <a class="btn btn-down" href="#deliverables">
+          <span class="bd-label">Check out the deliverables</span>
+          <span class="bd-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="rule"></div>
+
+  <!-- ============ DELIVERABLES ============ -->
+  <section class="deliv" id="deliverables">
+    <div class="wrap">
+      <span class="eyebrow r">Already built for Learn Sales</span>
+      <h2 class="r">Here are the sample deliverables:</h2>
+
+      <!-- GROUP: AD CREATIVES -->
+      <div class="group">
+        <div class="group-head r">
+          <span class="gn">AD</span><span class="gline"></span>
+          <span class="gl">Ad Creatives</span>
+          <span class="gline"></span><span class="gn">04</span>
+        </div>
+        <div class="row row-4" data-row>
+
+          <article class="spec" data-spec data-name="Static" data-group="Ad Creative" data-idx="AD·01" data-art="static">
+            <div class="idx"><span>AD·01</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/static-ad.jpg" alt="Static ad creative — free live masterclass, how top closers earn $30k+/mo" loading="lazy">
+            </div>
+            <div class="meta"><div class="name">Static</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Direct-to-Camera" data-group="Ad Creative" data-idx="AD·02" data-art="dtc" data-script>
+            <div class="idx"><span>AD·02</span><span class="dot"></span></div>
+            <div class="art art-doc">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <div class="gdoc">
+                <p class="gd-h">DIRECT-TO-CAMERA — IN-MARKET</p>
+                <p>[Tripod, clean background, composed, direct eye contact]</p>
+                <p>If you're in high ticket sales but you're stuck somewhere between 4 to 8k a month, here's why you've hit a ceiling.</p>
+                <p>It's not your work ethic and it's not your skill. Most closers plateau for one reason. They're on a mediocre offer, and they have no idea how to tell a good one from a bad one. So they grind harder on an offer that was never going to pay them more than a few grand a month.</p>
+                <p>The closers making 20, 30, 40k aren't working harder than you. They got on an A+ offer, and they know how to move up to a better one every time their numbers improve.</p>
+                <p>I closed over 10 million dollars for Iman Gadzhi and Alex Hormozi, and I've placed more than 300 people into roles paying 10k a month and up.</p>
+                <p>The ones who got there the fastest all did the same thing. They stopped trying to squeeze blood from a bad offer and got on a great one.</p>
+                <p>I'm hosting a free training that shows you how to spot an A+ offer, how to land one, and how to scale your commissions past 30k a month. It's free. Click below and grab your spot.</p>
+                <p class="gd-h">DIRECT-TO-CAMERA — OUT-OF-MARKET</p>
+                <p>[Tripod, clean or office background, composed, credible]</p>
+                <p>The highest paid remote skill right now doesn't need a degree, a product, or any experience. And almost nobody's talking about it.</p>
+                <p>It's called remote closing. Businesses everywhere have more leads than they can handle, people already interested, already booked on calls.</p>
+                <p>What they don't have is enough people who can get on the phone and actually close them. So they'll pay you 10 to 30k a month to do it, from your laptop, anywhere.</p>
+                <p>I know how it sounds. Three years ago I was working in a restaurant with a daughter on the way and no sales background at all. I learned this skill and made $42k in one month within six months.</p>
+                <p>Since then I've helped over 300 people do the same. Victoria landed her first role in two weeks and makes 12 to 15k a month now. Mark was a gym owner with no experience and landed a closing role in 30 days.</p>
+                <p>I'm hosting a free training that breaks down exactly how remote closing works and how to land your first role with zero experience. It's free. Click below, and you'll get my A+ Offer Scorecard when you register.</p>
+              </div>
+            </div>
+            <div class="meta"><div class="name">Direct-to-Camera</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Carousel" data-group="Ad Creative" data-idx="AD·03" data-art="carousel" data-slides="/carousel-1.jpg,/carousel-2.jpg,/carousel-3.jpg,/carousel-4.jpg,/carousel-5.jpg">
+            <div class="idx"><span>AD·03</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/carousel-1.jpg" alt="Carousel ad — slide 1: I couldn't afford pajamas for my newborn daughter" loading="lazy">
+              <span class="cdots"><b class="on"></b><b></b><b></b><b></b><b></b></span>
+            </div>
+            <div class="meta"><div class="name">Carousel</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Selfie" data-group="Ad Creative" data-idx="AD·04" data-art="selfie" data-script>
+            <div class="idx"><span>AD·04</span><span class="dot"></span></div>
+            <div class="art art-doc">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <div class="gdoc">
+                <p class="gd-h">SELFIE — IN-MARKET</p>
+                <p>[Handheld selfie, straight into the lens, no intro]</p>
+                <p>If you've been trying to break into high ticket sales and it's just not working, there's a reason it's not working and it couldn't be further than what every guru tells you.</p>
+                <p>Here's what nobody tells you. You're not a bad closer. It's the offer you're closing for. You could be the world's best closer selling for a terrible offer and still make nothing. The offer you're on matters just as much, if not more, than your closing ability.</p>
+                <p>I closed over 10 million dollars for Iman Gadzhi and Alex Hormozi, and I've put more than 300 people into remote closing roles that pay 10k a month and up.</p>
+                <p>One of them, Mark, was a gym owner with zero sales experience. He landed a closing role in 30 days. He now closes for Tony Robbins' team.</p>
+                <p>The difference was never working harder. It was getting on an A+ offer.</p>
+                <p>I'm hosting a 100% free training that'll teach you how to land A+ offers and scale to 30k+ in commissions. It's free, click the link and grab your spot.</p>
+                <p class="gd-h">SELFIE - OUT OF MARKET</p>
+                <p>If you've tried dropshipping, crypto, amazon and basically nothing worked, it's because you were missing one skill.</p>
+                <p>There's a job almost nobody talks about. Companies will pay you 10 to 30k a month to get on Zoom and close people they already have lined up. They just need someone who can talk to people and close a deal.</p>
+                <p>And I'm not telling you this from some guru chair. Three years ago I was a restaurant worker with a daughter on the way. I learned to sell, and within six months I made a 42 thousand dollar commission check.</p>
+                <p>I've since helped over 300 people do the same thing. My client Victoria landed her first role in two weeks. She makes 12 to 15k a month now.</p>
+                <p>(on-screen text: "free training, link below")</p>
+                <p>I'm hosting a free training that breaks down exactly how this works and how to land your first role with zero experience. It's free, click below, and you'll get my A+ Offer Scorecard when you register.</p>
+              </div>
+            </div>
+            <div class="meta"><div class="name">Selfie</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- GROUP: LANDING PAGES -->
+      <div class="group">
+        <div class="group-head r">
+          <span class="gn">LP</span><span class="gline"></span>
+          <span class="gl">Landing Pages</span>
+          <span class="gline"></span><span class="gn">03</span>
+        </div>
+        <div class="row row-3" data-row>
+
+          <article class="spec" data-spec data-name="Registration" data-group="Landing Page" data-idx="LP·01" data-art="registration" data-route="/webinar/register">
+            <div class="idx"><span>LP·01</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/register-thumb.jpg" alt="Registration landing page — opt-in hero" loading="lazy">
+            </div>
+            <div class="meta"><div class="name">Registration</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Thank You" data-group="Landing Page" data-idx="LP·02" data-art="thankyou" data-route="/webinar/thank-you">
+            <div class="idx"><span>LP·02</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/thankyou-thumb.jpg" alt="Thank-you landing page — confirmation hero" loading="lazy">
+            </div>
+            <div class="meta"><div class="name">Thank You</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Replay" data-group="Landing Page" data-idx="LP·03" data-art="replay" data-route="/webinar/replay">
+            <div class="idx"><span>LP·03</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/replay-thumb.jpg" alt="Replay landing page — video hero" loading="lazy">
+            </div>
+            <div class="meta"><div class="name">Replay</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- GROUP: SLIDESHOW -->
+      <div class="group">
+        <div class="group-head r">
+          <span class="gn">SL</span><span class="gline"></span>
+          <span class="gl">Slideshow</span>
+          <span class="gline"></span><span class="gn">01</span>
+        </div>
+        <div class="row row-feature" data-row>
+
+          <article class="spec" data-spec data-name="The deck" data-group="Slideshow" data-idx="SL·01" data-art="deck" data-route="/learnsales-masterclass.html">
+            <div class="idx"><span>SL·01</span><span class="dot"></span></div>
+            <div class="art">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <img class="shot" src="/deck-thumb.jpg" alt="LearnSales masterclass slideshow — opening slide" loading="lazy">
+            </div>
+            <div class="meta"><div class="name">The deck</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- GROUP: SEQUENCES -->
+      <div class="group">
+        <div class="group-head r">
+          <span class="gn">SQ</span><span class="gline"></span>
+          <span class="gl">Sequences</span>
+          <span class="gline"></span><span class="gn">03</span>
+        </div>
+        <div class="row row-3" data-row>
+
+          <article class="spec" data-spec data-name="Pre-Webinar" data-group="Sequence" data-idx="SQ·01" data-art="seq" data-script>
+            <div class="idx"><span>SQ·01</span><span class="dot"></span></div>
+            <div class="art art-doc">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <div class="gdoc">
+                <p class="gd-h">Confirmation (1)</p>
+                <p class="gd-meta">SL: Your spot has been saved<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>You are officially registered for the free live masterclass.</p>
+                <p>Please do two quick things before you close this…</p>
+                <p>The first is saving and bookmarking your access now: [LINK].</p>
+                <p>The second is blocking off about ninety minutes in your calendar: [LINK].</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <p>P.S. My next email has your A+ Offer Scorecard inside it.</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Lead Magnet (2)</p>
+                <p class="gd-meta">SL: Your gift is waiting for you..<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>You've just registered for the free live masterclass.</p>
+                <p>This means that I've actually got your attention.</p>
+                <p>I want you to know that your A+ Offer Scorecard is waiting inside our WhatsApp group.</p>
+                <p>Grab it here: [LINK]</p>
+                <p>See you inside.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Business Opportunity (3)</p>
+                <p class="gd-meta">SL: How does this even work?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I want you to understand my actual approach to remote sales considering the fact that you've registered for the free live masterclass.</p>
+                <p>I'll make it simple for you…</p>
+                <p>Most people chase any closing role they can get, which leaves them with thin commissions, inconsistent income, and a total reliance on luck.</p>
+                <p>I've flipped the script by prioritizing the offer you sell above all else, because the offer you sell for matters just as much as your skill.</p>
+                <p>It's all about shifting from trying to close "harder" on whatever you land to getting on offers that actually pay.</p>
+                <p>The free live masterclass will show you how to land an A+ offer and scale past $30k a month using the right offer method.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Narrative (4)</p>
+                <p class="gd-meta">SL: Waiting tables to $42k months<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>It was just a few years ago that I was waiting tables, drowning in failed online businesses, with a newborn daughter I couldn't even afford pajamas for.</p>
+                <p>Everything changed for me when I stopped trying to close harder and started getting on the right offers.</p>
+                <p>My first real sign of success was landing a remote closing role with zero experience, then making a $30,000 commission check within six months.</p>
+                <p>It allowed me to close over $10 million for Iman Gadzhi and Alex Hormozi, and hit $42,000 in a single month.</p>
+                <p>I'll be explaining how you can do the exact same thing on the 12th of July.</p>
+                <p>The ninety minutes that you spend on that free live masterclass could genuinely change the trajectory of your life.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <p>P.S. Join the WhatsApp group if you aren't in it yet: [LINK]</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Future Pacing (5)</p>
+                <p class="gd-meta">SL: This makes all the difference<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Just picture waking up on a normal Tuesday, opening your laptop, and hopping on a few calls with people who are already booked and already interested.</p>
+                <p>You close one before lunch, watch the commission land in your account, then take the rest of the day for yourself.</p>
+                <p>This is literally the life that getting on the right offer has created for me…</p>
+                <p>The difference between that and where you're stuck right now is simply the offer you're choosing to sell.</p>
+                <p>I'm giving you an opportunity to follow my path on the 12th of July.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <p>P.S. I've uploaded some resources inside the WhatsApp group: [LINK]</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Sneak Peek (6)</p>
+                <p class="gd-meta">SL: I'll let you in on a little secret<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Everybody's been asking what I'm going to cover on the free live masterclass.</p>
+                <p>Here's a sneak peek into the three pillars…</p>
+                <p>The first pillar is how to find A+ offers.</p>
+                <p>I'll show you how to spot the offers that actually pay, so you stop blaming your skills for a bad month that was really a bad offer.</p>
+                <p>The second pillar is scriptless selling.</p>
+                <p>I'll walk you through the one-call close I use, where you lead the conversation and let the prospect close themselves, no cheesy scripts.</p>
+                <p>The third pillar is how to scale past $30k a month.</p>
+                <p>I'll explain how the best closers get on better offers as their track record progresses.</p>
+                <p>The cherry on top will be a Q&amp;A for the ones that stay until the end.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Objection Handling (7)</p>
+                <p class="gd-meta">SL: Your prayers have been answered<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I'm getting a lot of questions about the free live masterclass.</p>
+                <p>Let me handle some of the big ones…</p>
+                <p>You might think that you need sales experience already.</p>
+                <p>This is designed for people who are breaking in with none.</p>
+                <p>You might feel like you've already tried all of this.</p>
+                <p>I've done my very best to only cover things that aren't already old news.</p>
+                <p>You might assume that this is going to require connections or a big network.</p>
+                <p>I literally started out with zero experience and nobody in my corner.</p>
+                <p>You might be suspicious that this is too good to be true.</p>
+                <p>I can definitely respect that, but I'm willing and able to show you real reps, real placements, and real numbers.</p>
+                <p>You might be wondering whether or not I'm just doing this to pitch you on something.</p>
+                <p>I'll only explain at the end how to work with me for the people who already want my help.</p>
+                <p>I can guarantee that you'll walk away with more than you had to begin with either way.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Addressing (8)</p>
+                <p class="gd-meta">SL: Why am I making this free of charge?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I'm just going to be straight with you because I get asked this all the time.</p>
+                <p>I do very well in sales, but the free live masterclass is still free of charge.</p>
+                <p>I still close, and I run Learn Sales, so I'm not doing this because I need the money.</p>
+                <p>The people who get results from it become the case studies and the reps I place, which is what grows everything I do at the end of the day.</p>
+                <p>See you there.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Morning (9)</p>
+                <p class="gd-meta">SL: It's game time<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>The day has finally arrived.</p>
+                <p>I'll be going live at 7:00 PM EST.</p>
+                <p>Here's what I'll be covering tonight…</p>
+                <ul class="gd-list">
+                  <li>How to find A+ offers that actually pay.</li>
+                  <li>Scriptless selling, and the one-call close I use.</li>
+                  <li>How to scale your commissions past $30k a month.</li>
+                </ul>
+                <p>I'll do a Q&amp;A for everybody that stays until the end.</p>
+                <p>I've simplified everything so that you're ready to go within the span of ninety minutes.</p>
+                <p>Would landing an A+ offer and scaling past $30k a month be worth that?</p>
+                <p>- Alex</p>
+                <p>P.S. Join from your laptop in a quiet room for the best experience.</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">One Hour (10)</p>
+                <p class="gd-meta">SL: One hour left<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Someone in your position is about to learn how to land an A+ offer and scale past $30k a month using the right offer method.</p>
+                <p>They won't be any more competent or capable than you.</p>
+                <p>The only difference is that they decided to show up to the free live masterclass.</p>
+                <p>I'll be going live in just sixty minutes and walking through everything with you.</p>
+                <p>There will also be a Q&amp;A going down towards the end.</p>
+                <p>I hope you know that there won't be another chance to catch this.</p>
+                <p>Most of the people that registered for it won't even show up.</p>
+                <p>They've told themselves that they can check it out another time, but they really can't, so don't be one of them.</p>
+                <p>See you soon.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Live (11)</p>
+                <p class="gd-meta">SL: We are officially live<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>The free live masterclass is happening right now and the room is beginning to fill up.</p>
+                <p>I'll be getting into the first pillar pretty soon.</p>
+                <p>Join here: [LINK]</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Recovery (12)</p>
+                <p class="gd-meta">SL: This ship is sailing<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>It's not too late to hop inside the free live masterclass just yet.</p>
+                <p>We're a few minutes in and I'm only finishing up with the introduction.</p>
+                <p>I'm about to start getting into the first pillar.</p>
+                <p>This is where the real value starts.</p>
+                <p>Join here: [LINK]</p>
+                <p>- Alex</p>
+              </div>
+            </div>
+            <div class="meta"><div class="name">Pre-Webinar</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Post-Webinar" data-group="Sequence" data-idx="SQ·02" data-art="seq" data-script>
+            <div class="idx"><span>SQ·02</span><span class="dot"></span></div>
+            <div class="art art-doc">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <div class="gdoc">
+                <p class="gd-h">Immediate (1)</p>
+                <p class="gd-meta">SL: Here's the replay<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>It looks like you couldn't make it to the free live masterclass.</p>
+                <p>I'll get you right with the replay though: [LINK]</p>
+                <p>This won't be up forever so give it a watch while you still can.</p>
+                <p>Let me know what you think.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Morning (2)</p>
+                <p class="gd-meta">SL: I'm giving you another chance<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Let me summarize the free live masterclass for you real quick…</p>
+                <p>Most people chase any closing job they can get, which leaves them with thin commissions, inconsistent income, and a total reliance on luck.</p>
+                <p>My whole approach is built around getting on the right offer in order to maximize your commissions, close in one call, and scale past $30k a month.</p>
+                <p>I've covered absolutely everything that you need to land an A+ offer and scale past $30k a month using the right offer method.</p>
+                <p>I'm only keeping the replay up for a little longer.</p>
+                <p>Here's the link: [LINK]</p>
+                <p>Let me know what you think.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Action Item (3)</p>
+                <p class="gd-meta">SL: What is the next step?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>You should understand how my approach works now from the free live masterclass.</p>
+                <p>The next step is actually pretty straightforward from here…</p>
+                <p>You schedule a discovery call with my team.</p>
+                <p>We will use that in order to figure out whether or not you're a good fit for Learn Sales.</p>
+                <p>If everything makes sense, then we will figure out what it would look like.</p>
+                <p>You can get started with that right here: [LINK]</p>
+                <p>I'm looking forward to it.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Outskirts (4)</p>
+                <p class="gd-meta">SL: Are you still on the fence?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Let me take some of the pressure off in case you're still on the fence about this…</p>
+                <p>You don't need to throw away what you've already been doing.</p>
+                <p>Everything that you've done so far will simply become the foundation that we build on.</p>
+                <p>You don't need to get lucky for any of this to work.</p>
+                <p>The whole point is that it's a consistent and predictable system.</p>
+                <p>You don't need to figure this all out on your own.</p>
+                <p>I like to think of myself as a player and a coach, so I'll be with you the entire way.</p>
+                <p>This discovery call is just a conversation with you and my team, so that we can determine whether or not it's a good fit, and hook you up with the right game plan.</p>
+                <p>You can begin the scheduling process right here: [APPLY LINK]</p>
+                <p>I'm looking forward to it.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Last Chance (5)</p>
+                <p class="gd-meta">SL: The replay has disappeared<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Just a quick heads up that the replay for the free live masterclass is being taken down soon.</p>
+                <p>I would definitely recommend checking it out: [LINK]</p>
+                <p>You must remember that I can only work with so many people at a time.</p>
+                <p>The spots are filling up as more and more people wake up to this opportunity.</p>
+                <p>You can schedule a discovery call here if you want in as soon as possible: [LINK]</p>
+                <p>I'm looking forward to it.</p>
+                <p>- Alex</p>
+              </div>
+            </div>
+            <div class="meta"><div class="name">Post-Webinar</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+          <article class="spec" data-spec data-name="Pre-Call" data-group="Sequence" data-idx="SQ·03" data-art="seq" data-script>
+            <div class="idx"><span>SQ·03</span><span class="dot"></span></div>
+            <div class="art art-doc">
+              <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+              <div class="gdoc">
+                <p class="gd-h">Confirmation (1)</p>
+                <p class="gd-meta">SL: Your discovery call has been scheduled<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>You have officially scheduled your discovery call with the Learn Sales team.</p>
+                <p>Here's what to expect…</p>
+                <p>We'll go through where you are right now, where you're trying to go, and whether or not Learn Sales can help you do that.</p>
+                <p>Feel free to bring as many questions as possible and make sure that you take it in a quiet room on your laptop with a solid chunk of time.</p>
+                <p>I'll send over a couple of things beforehand to make this as valuable as possible.</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+                <p>P.s. Add the event to your calendar now: [LINK]</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Conviction (2)</p>
+                <p class="gd-meta">SL: What's it like working with us?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I want you to get an idea of what it's like working with us before our discovery call…</p>
+                <ul class="gd-list">
+                  <li>You get training that walks you through absolutely everything, from finding A+ offers to closing them.</li>
+                  <li>We do this with you through one-on-one access and coaching calls.</li>
+                  <li>You become part of a community and get to join group coaching calls.</li>
+                  <li>My team uses our network of business owners to find you a role.</li>
+                  <li>You get access to all of my scripts, frameworks and my offer library</li>
+                </ul>
+                <p>There are tons of other bonuses that I'm not even mentioning right now.</p>
+                <p>The discovery call will give us a chance to go through all of this in much more depth: [LINK]</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Objection Handling (3)</p>
+                <p class="gd-meta">SL: You're wondering if this is worth it or not<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I don't blame you for wondering if this is worth it or not.</p>
+                <p>The bad news is that making a big change in your life feels very scary.</p>
+                <p>The good news is that your success lies on the other side of that fear.</p>
+                <p>There's absolutely no reason why you won't be able to land an A+ offer and scale past $30k a month using the right offer method.</p>
+                <p>I'll keep working with you free of charge if you haven't got it working by the end of our timeframe.</p>
+                <p>The only risk is remaining stuck exactly where you are right now.</p>
+                <p>We'll figure out the exact details on our discovery call anyway: [LINK]</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Expectations (4)</p>
+                <p class="gd-meta">SL: What can I expect?<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>I want to set some honest expectations with you before our discovery call…</p>
+                <p>Learning to close and getting on the right offer will pay dividends for a lifetime.</p>
+                <p>It's still going to take some effort and consistency in order to get there though.</p>
+                <p>The ones that perform the best treat this like the top priority in their lifestyle.</p>
+                <p>We can only build you a realistic game plan on the discovery call if you know this: [LINK]</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">One Day (5)</p>
+                <p class="gd-meta">SL: Quick note<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Just wanted to let you know about something before our discovery call…</p>
+                <p>I'm only able to work with so many people at a time.</p>
+                <p>There are more and more of them waking up to this opportunity as we speak, so it's really in your best interest to get started while you still can.</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+                <p>P.S. Here's everything that you need for it: [LINK]</p>
+                <hr class="gd-hr">
+
+                <p class="gd-h">Morning (6)</p>
+                <p class="gd-meta">SL: Today is the day<br>PV: N/A</p>
+                <p>Hey {first_name},</p>
+                <p>Just a quick reminder that our discovery call is happening later.</p>
+                <p>We'll see you on it: [CALENDAR LINK]</p>
+                <p>Speak soon.</p>
+                <p>- Alex</p>
+              </div>
+            </div>
+            <div class="meta"><div class="name">Pre-Call</div><span class="closer">Get a closer view →</span></div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="book" id="book">
+    <div class="wrap">
+      <span class="eyebrow r">The next step</span>
+      <h2 class="r">Let's have a chat?</h2>
+
+      <a class="btn btn-primary r" href="https://calendly.com/michael-carbon-consulting/discovery-call-1" target="_blank" rel="noopener" data-calendly id="bookBtn">I'll hear you out <span class="ar">→</span></a>
+
+      <p class="cred r">Built for Learn Sales by <b>Carbon Consulting</b></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="fm">For Alex Beck</div>
+    </div>
+  </footer>
+
+</div><!-- /shell -->
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Deliverable preview">
+  <div class="lb-count" id="lbCount"></div>
+  <button class="lb-close" id="lbClose" aria-label="Close preview">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="lb-art" id="lbArt"></div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="lb-cap">
+      <div class="li" id="lbIdx"></div>
+      <div class="ln2" id="lbName"></div>
+      <a class="lb-open" id="lbOpen" href="#" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- reveal (progressive enhancement) ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+  document.querySelectorAll(".r,[data-row]").forEach(function(el){ io.observe(el); });
+
+  /* ---- lightbox ---- */
+  var specs = Array.prototype.slice.call(document.querySelectorAll("[data-spec]"));
+  var lb=document.getElementById("lb"), lbArt=document.getElementById("lbArt"),
+      lbIdx=document.getElementById("lbIdx"), lbName=document.getElementById("lbName"),
+      lbCount=document.getElementById("lbCount"), lbOpen=document.getElementById("lbOpen");
+  var cur=-1, lastFocus=null, carImgs=[], carIdx=0;
+
+  // top-right counter — slide position inside a carousel, otherwise deliverable position
+  function setCount(){
+    if(lb.classList.contains("lb-carousel"))
+      lbCount.textContent=String(carIdx+1).padStart(2,"0")+" / "+String(carImgs.length).padStart(2,"0");
+    else
+      lbCount.textContent=String(cur+1).padStart(2,"0")+" / "+String(specs.length).padStart(2,"0");
+  }
+
+  function render(i){
+    var s=specs[i];
+    var route=s.getAttribute("data-route");             // live-page deliverables (Landing Pages)
+    var slides=s.getAttribute("data-slides");           // multi-slide deliverables (Carousel)
+    var script=s.hasAttribute("data-script");           // copy deliverables (Selfie ad script)
+    lbArt.classList.remove("show");
+    setTimeout(function(){
+      lb.classList.remove("live","lb-deck","lb-static","lb-carousel","lb-script");
+      if(slides){
+        // CAROUSEL MODE — own swipeable gallery; each slide carries its built-in dots/swipe UI
+        lb.classList.add("lb-carousel");
+        carImgs=slides.split(","); carIdx=0;
+        var nm=s.getAttribute("data-name");
+        var track=carImgs.map(function(src,k){
+          return '<figure class="cfig"><img src="'+src+'" alt="'+nm+' — slide '+(k+1)+' of '+carImgs.length+'" loading="'+(k?"lazy":"eager")+'"></figure>';
+        }).join("");
+        lbArt.innerHTML='<div class="lb-car"><div class="lb-car-track" id="carTrack">'+track+'</div></div>';
+        lbOpen.style.display="none";
+      } else if(script){
+        // DOC MODE — the full script rendered as a Google-Doc page, scrollable
+        lb.classList.add("lb-script");
+        lbArt.innerHTML=s.querySelector(".gdoc").outerHTML;
+        lbArt.scrollTop=0;
+        lbOpen.style.display="none";
+      } else if(route){
+        // LIVE-PAGE MODE — show the real route in an iframe + reveal "Open full page"
+        lb.classList.add("live");
+        lb.classList.toggle("lb-deck", s.getAttribute("data-art")==="deck");
+        lbArt.innerHTML='<iframe class="lb-frame" src="'+route+'" title="'+s.getAttribute("data-name")+' — live page" loading="lazy"></iframe>';
+        lbOpen.setAttribute("href",route);
+        lbOpen.style.display="inline-flex";
+      } else {
+        // MEDIA MODE — clone the specimen artwork
+        lb.classList.toggle("lb-static", s.getAttribute("data-art")==="static");  // full square creative
+        lbArt.innerHTML=s.querySelector(".art").innerHTML;
+        lbOpen.style.display="none";
+      }
+      lbIdx.textContent=s.getAttribute("data-idx")+"  ·  "+s.getAttribute("data-group");
+      lbName.textContent=s.getAttribute("data-name");
+      setCount();
+      requestAnimationFrame(function(){ lbArt.classList.add("show"); });
+    },120);
+  }
+  function open(i){
+    cur=i; lastFocus=document.activeElement;
+    lb.classList.add("open"); document.body.style.overflow="hidden";
+    render(i); document.getElementById("lbClose").focus();
+  }
+  function close(){
+    lb.classList.remove("open"); document.body.style.overflow="";
+    if(lastFocus) lastFocus.focus();
+  }
+  function go(d){ cur=(cur+d+specs.length)%specs.length; render(cur); }
+  // move within the open carousel (clamped at the ends so you don't fall out of the set)
+  function carGo(d){
+    carIdx=Math.max(0,Math.min(carImgs.length-1,carIdx+d));
+    var t=document.getElementById("carTrack");
+    if(t) t.style.transform="translateX("+(-carIdx*100)+"%)";
+    setCount();
+  }
+  // controls navigate slides inside a carousel, deliverables otherwise
+  function nav(d){ if(lb.classList.contains("lb-carousel")) carGo(d); else go(d); }
+
+  specs.forEach(function(s,i){
+    s.addEventListener("click",function(){ open(i); });
+    s.setAttribute("tabindex","0"); s.setAttribute("role","button");
+    s.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(i);} });
+  });
+  document.getElementById("lbClose").addEventListener("click",close);
+  document.getElementById("lbPrev").addEventListener("click",function(){nav(-1);});
+  document.getElementById("lbNext").addEventListener("click",function(){nav(1);});
+  lb.addEventListener("click",function(e){ if(e.target===lb) close(); });
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key==="Escape") close();
+    else if(e.key==="ArrowLeft") nav(-1);
+    else if(e.key==="ArrowRight") nav(1);
+  });
+  /* swipe */
+  var x0=null;
+  lb.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener("touchend",function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>44){ nav(dx<0?1:-1); }
+    x0=null;
+  },{passive:true});
+})();
+
+/* ------------------------------------------------------------------
+   Smooth wheel scrolling (Apple/Lenis-style).
+   Eases the mouse-wheel delta against the REAL scroll position, so
+   position:sticky, anchors, keyboard, find-in-page and the scrollbar
+   all keep working natively. Touch momentum and reduced-motion are
+   left untouched. Tuned light on purpose — a clean glide, not inertia soup.
+   ------------------------------------------------------------------ */
+(function(){
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;   // leave touch/native momentum alone
+  if (!("requestAnimationFrame" in window)) return;
+
+  var EASE = 0.115;            // lerp factor — lower = smoother/slower, higher = snappier
+  var target = window.scrollY;
+  var current = target;
+  var running = false;
+  var lb = document.getElementById("lb");
+
+  function maxScroll(){
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  function clamp(v){ return v < 0 ? 0 : (v > maxScroll() ? maxScroll() : v); }
+
+  function frame(){
+    var d = target - current;
+    current += d * EASE;
+    if (Math.abs(d) < 0.4){ current = target; running = false; }
+    window.scrollTo({ top: current, behavior: "instant" });  // 'instant' (not 'auto') truly overrides CSS smooth
+    if (running) requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("wheel", function(e){
+    // never hijack zoom, modified scroll, or when the lightbox is open
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (lb && lb.classList.contains("open")) return;
+    if (document.querySelector(".calendly-overlay")) return;   // don't scroll page behind the popup
+    e.preventDefault();
+    var unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerHeight : 1);
+    target = clamp(target + e.deltaY * unit);
+    if (!running){ running = true; current = window.scrollY; requestAnimationFrame(frame); }
+  }, {passive:false});
+
+  // keep the eased target synced whenever the page scrolls by other means
+  // (keyboard, scrollbar drag, anchor jumps) so the next wheel starts from truth
+  window.addEventListener("scroll", function(){
+    if (!running){ target = current = window.scrollY; }
+  }, {passive:true});
+
+  window.addEventListener("resize", function(){ target = clamp(target); }, {passive:true});
+})();
+
+/* ------------------------------------------------------------------
+   Calendly popup. Every "Schedule a discovery call" button opens the
+   scheduler in a modal. The widget is lazy-loaded (on first pointer/scroll
+   or first click) so it never slows the initial page load. If JS fails,
+   the buttons are real links to the Calendly page (graceful fallback).
+   ------------------------------------------------------------------ */
+(function(){
+  "use strict";
+  var URL = "https://calendly.com/michael-carbon-consulting/discovery-call-1";
+  var loading = null;
+
+  function loadWidget(){
+    if (window.Calendly) return Promise.resolve();
+    if (loading) return loading;
+    loading = new Promise(function(resolve){
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://assets.calendly.com/assets/external/widget.css";
+      document.head.appendChild(css);
+      var s = document.createElement("script");
+      s.src = "https://assets.calendly.com/assets/external/widget.js";
+      s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ loading = null; resolve(); };  // fall back to link nav
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+
+  function openPopup(){
+    loadWidget().then(function(){
+      if (window.Calendly){ window.Calendly.initPopupWidget({ url: URL }); }
+      else { window.open(URL, "_blank", "noopener"); }   // safety net
+    });
+  }
+
+  // warm the widget on first intent so the first click feels instant
+  function preload(){
+    loadWidget();
+    window.removeEventListener("pointermove", preload);
+    window.removeEventListener("touchstart", preload);
+    window.removeEventListener("scroll", preload);
+  }
+  window.addEventListener("pointermove", preload, {passive:true, once:true});
+  window.addEventListener("touchstart", preload, {passive:true, once:true});
+  window.addEventListener("scroll", preload, {passive:true, once:true});
+
+  document.querySelectorAll("[data-calendly]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      // let modified clicks (new tab / save) use the real href
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openPopup();
+    });
+  });
+})();
+</script>
+</body>
+</html>

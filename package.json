@@ -1,0 +1,9 @@
+{
+  "name": "alex-beck-pitch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personalized pitch one-pager for Alex Beck (Learn Sales) — Graphite system",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

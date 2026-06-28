@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px}
+  body{
+    font-family:"Inter Tight",sans-serif;background:#0B0C0E;color:#F3F1EC;
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+    justify-content:center;padding:0 96px;
+  }
+  /* single soft spotlight */
+  .spot{position:absolute;top:-260px;left:50%;transform:translateX(-50%);width:1000px;height:760px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(243,241,236,.10), transparent 70%)}
+  /* registration ticks framing the canvas */
+  .tk{position:absolute;width:26px;height:26px;border:2px solid #2E343C}
+  .tk.tl{top:48px;left:48px;border-right:0;border-bottom:0}
+  .tk.tr{top:48px;right:48px;border-left:0;border-bottom:0}
+  .tk.bl{bottom:48px;left:48px;border-right:0;border-top:0}
+  .tk.br{bottom:48px;right:48px;border-left:0;border-top:0}
+  .c{position:relative;text-align:center;max-width:980px;margin:0 auto}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:21px;letter-spacing:.32em;
+    text-transform:uppercase;color:#8B919B;margin-bottom:38px}
+  h1{font-size:62px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+  .sub{margin-top:34px;font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.16em;
+    text-transform:uppercase;color:#8B919B}
+  .foot{position:absolute;bottom:54px;left:0;right:0;text-align:center;
+    font-family:"JetBrains Mono",monospace;font-size:14px;letter-spacing:.26em;
+    text-transform:uppercase;color:#8B919B}
+</style>
+</head>
+<body>
+  <div class="spot"></div>
+  <span class="tk tl"></span><span class="tk tr"></span><span class="tk bl"></span><span class="tk br"></span>
+  <div class="c">
+    <div class="eyebrow">For Alex Beck</div>
+    <h1>A one-to-many funnel for Learn&nbsp;Sales, already built.</h1>
+    <div class="sub">A personal message inside</div>
+  </div>
+  <div class="foot">Carbon Consulting</div>
+</body>
+</html>

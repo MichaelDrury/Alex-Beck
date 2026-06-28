@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0B0C0E"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="12.5" fill="none" stroke="#2E343C"/>
+  <!-- registration-tick mark, the page's signature device -->
+  <g stroke="#F3F1EC" stroke-width="2.4" fill="none" stroke-linecap="square">
+    <path d="M20 20 H30 M20 20 V30"/>
+    <path d="M44 44 H34 M44 44 V34"/>
+  </g>
+  <circle cx="32" cy="32" r="3" fill="#8B919B"/>
+</svg>

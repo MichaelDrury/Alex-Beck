@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTE Reality Calculator — Learn Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080e;--panel:#0b0f17;--panel2:#0e131d;--bone:#EEF2F8;--ash:#8b95a8;--dim:#5a6678;
+  --steel:#6ca4ff;--steel2:#4f8bf5;--hair:rgba(120,160,230,.16);
+  --good:#54d39a;--warn:#f5c451;--bad:#ff6b6b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{min-height:100%;background:var(--bg);color:var(--bone);
+  font-family:'Inter Tight',system-ui,-apple-system,sans-serif;letter-spacing:-.011em;}
+body{position:relative;overflow-x:hidden;padding:48px 24px 72px;}
+/* ambient brand background */
+.bg-glow{position:fixed;inset:0;z-index:0;background:radial-gradient(58% 50% at 50% 8%,rgba(50,108,205,.34),rgba(12,28,54,.12) 55%,transparent 72%);pointer-events:none;}
+.bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(96,150,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(96,150,240,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(120% 80% at 50% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(120% 80% at 50% 0%,#000 30%,transparent 78%);pointer-events:none;}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;}
+/* header */
+.mk{font-weight:700;font-size:15px;letter-spacing:-.3px;color:var(--steel);margin-bottom:26px;}
+.mk b{color:var(--bone);}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--steel);
+  background:rgba(108,164,255,.08);border:1px solid var(--hair);padding:7px 14px;border-radius:999px;margin-bottom:18px;}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--steel);box-shadow:0 0 10px var(--steel);}
+h1{font-weight:600;font-size:42px;line-height:1.05;letter-spacing:-.022em;margin-bottom:12px;}
+.sub{font-size:17px;color:var(--ash);max-width:620px;line-height:1.5;margin-bottom:36px;}
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--hair);border-radius:18px;padding:26px 26px 28px;}
+.card h2{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin-bottom:22px;}
+/* inputs */
+.field{margin-bottom:20px;}
+.field:last-child{margin-bottom:0;}
+.flabel{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;color:var(--bone);margin-bottom:9px;}
+.flabel .hint{font-size:12px;color:var(--dim);font-weight:400;}
+.ictrl{display:flex;align-items:center;background:#070a11;border:1px solid var(--hair);border-radius:11px;overflow:hidden;transition:border-color .15s;}
+.ictrl:focus-within{border-color:var(--steel2);}
+.ictrl .pre{padding:0 0 0 14px;color:var(--ash);font-size:16px;font-weight:500;}
+.ictrl .post{padding:0 14px 0 0;color:var(--ash);font-size:14px;font-weight:500;}
+.ictrl input{flex:1;background:transparent;border:none;outline:none;color:var(--bone);font-family:inherit;
+  font-size:18px;font-weight:600;padding:13px 10px;width:100%;letter-spacing:-.01em;}
+.ictrl input::-webkit-outer-spin-button,.ictrl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.ictrl input[type=number]{-moz-appearance:textfield;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+/* results */
+.verdict{border-radius:14px;padding:20px 22px;margin-bottom:22px;border:1px solid var(--hair);background:#070a11;transition:.2s;}
+.verdict .vtag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.4px;padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+.verdict .vmsg{font-size:15px;line-height:1.5;color:var(--bone);}
+.vtag .vd{width:7px;height:7px;border-radius:50%;}
+.big{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
+.bignum{font-size:48px;font-weight:600;letter-spacing:-.025em;line-height:1;margin-bottom:4px;}
+.bigsub{font-size:14px;color:var(--ash);margin-bottom:24px;}
+.bar{height:10px;border-radius:6px;background:#0a0e16;border:1px solid var(--hair);overflow:hidden;margin-bottom:8px;position:relative;}
+.bar .fill{height:100%;border-radius:6px;transition:width .35s ease,background .25s;}
+.barlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:24px;}
+.brk{border-top:1px solid var(--hair);padding-top:18px;}
+.brkrow{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;}
+.brkrow .k{color:var(--ash);}
+.brkrow .v{font-weight:600;color:var(--bone);font-variant-numeric:tabular-nums;}
+.reveal{margin-top:18px;background:rgba(108,164,255,.06);border:1px solid var(--hair);border-radius:12px;padding:16px 18px;}
+.reveal .rk{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--steel);margin-bottom:7px;}
+.reveal .rv{font-size:15px;line-height:1.5;color:var(--bone);}
+.reveal .rv b{color:var(--steel);font-weight:600;}
+.foot{margin-top:30px;font-size:13px;color:var(--dim);line-height:1.6;text-align:center;}
+@media(max-width:840px){.grid{grid-template-columns:1fr;}h1{font-size:34px;}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="mk">LEARN <b>SALES</b></div>
+  <div class="kicker"><span class="dot"></span>Free bonus</div>
+  <h1>OTE Reality Calculator</h1>
+  <p class="sub">Companies love to advertise a big On-Target Earnings number. Plug in the offer's actual mechanics and find out what you'd really make — before you take the seat.</p>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <div class="card">
+      <h2>The offer's real numbers</h2>
+
+      <div class="field">
+        <div class="flabel">Advertised OTE <span class="hint">what they promise / month</span></div>
+        <div class="ictrl"><span class="pre">$</span><input id="ote" type="number" value="10000" min="0" step="500"></div>
+      </div>
+
+      <div class="field">
+        <div class="flabel">Average deal size <span class="hint">ticket price</span></div>
+        <div class="ictrl"><span class="pre">$</span><input id="ticket" type="number" value="5000" min="0" step="250"></div>
+      </div>
+
+      <div class="field">
+        <div class="flabel">Your commission <span class="hint">% of each deal</span></div>
+        <div class="ictrl"><input id="comm" type="number" value="10" min="0" max="100" step="0.5"><span class="post">%</span></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <div class="flabel">Booked calls / day</div>
+          <div class="ictrl"><input id="calls" type="number" value="4" min="0" step="1"></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Selling days / mo</div>
+          <div class="ictrl"><input id="days" type="number" value="21" min="0" max="31" step="1"></div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <div class="flabel">Show rate</div>
+          <div class="ictrl"><input id="show" type="number" value="70" min="0" max="100" step="1"><span class="post">%</span></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Close rate</div>
+          <div class="ictrl"><input id="close" type="number" value="20" min="0" max="100" step="1"><span class="post">%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card">
+      <h2>The reality</h2>
+
+      <div class="verdict" id="verdict">
+        <span class="vtag" id="vtag"><span class="vd"></span><span id="vtagtext">—</span></span>
+        <div class="vmsg" id="vmsg">—</div>
+      </div>
+
+      <div class="big">Realistic earnings / month</div>
+      <div class="bignum" id="real">$0</div>
+      <div class="bigsub" id="realsub">— of the advertised OTE</div>
+
+      <div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+      <div class="barlabels"><span>Realistic</span><span id="otelabel">OTE $0</span></div>
+
+      <div class="brk">
+        <div class="brkrow"><span class="k">Calls that show / month</span><span class="v" id="shown">0</span></div>
+        <div class="brkrow"><span class="k">Deals closed / month</span><span class="v" id="deals">0</span></div>
+        <div class="brkrow"><span class="k">Commission / deal</span><span class="v" id="percomm">$0</span></div>
+        <div class="brkrow"><span class="k">Annualized</span><span class="v" id="annual">$0</span></div>
+      </div>
+
+      <div class="reveal">
+        <div class="rk">To actually hit that OTE</div>
+        <div class="rv" id="reveal">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Pro tip from Alex: don't take the OTE on faith. Ask the company for proof — pay stubs of what their closers are <em>actually</em> taking home.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ins=['ote','ticket','comm','calls','days','show','close'];
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=id=>parseFloat($(id).value)||0;
+
+function calc(){
+  const ote=num('ote'), ticket=num('ticket'), comm=num('comm')/100,
+        calls=num('calls'), days=num('days'), show=num('show')/100, close=num('close')/100;
+
+  const shown = calls*days*show;
+  const deals = shown*close;
+  const perComm = ticket*comm;
+  const real = deals*perComm;
+  const pct = ote>0 ? real/ote : 0;
+
+  $('real').textContent = fmt(real);
+  $('realsub').textContent = ote>0 ? Math.round(pct*100)+'% of the advertised OTE' : 'enter an advertised OTE';
+  $('otelabel').textContent = 'OTE '+fmt(ote);
+  $('shown').textContent = Math.round(shown).toLocaleString('en-US');
+  $('deals').textContent = (Math.round(deals*10)/10).toLocaleString('en-US');
+  $('percomm').textContent = fmt(perComm);
+  $('annual').textContent = fmt(real*12);
+
+  // bar
+  const w = Math.max(0, Math.min(100, pct*100));
+  $('fill').style.width = w+'%';
+
+  // verdict styling
+  let col, tag, msg;
+  if(ote<=0 || ticket<=0){
+    col=var0('--dim'); tag='Add the numbers'; msg='Fill in the offer details to pressure-test the OTE.';
+  } else if(pct>=1){
+    col=var0('--good'); tag='This OTE checks out';
+    msg='At these numbers you\'d actually clear the advertised OTE. Green flag — just verify the inputs are real, not best-case.';
+  } else if(pct>=0.7){
+    col=var0('--warn'); tag='Optimistic, but close';
+    msg='You\'d land within striking distance, but only if every number holds. One soft lever and the OTE slips out of reach.';
+  } else {
+    col=var0('--bad'); tag='This OTE is inflated';
+    msg='The real math comes up well short of what\'s advertised. That OTE is a best-case fantasy, not a take-home.';
+  }
+  $('fill').style.background=col;
+  $('vtag').style.color=col;
+  $('vtag').style.background='color-mix(in srgb,'+col+' 14%, transparent)';
+  $('vtag').querySelector('.vd').style.background=col;
+  $('vtag').querySelector('.vd').style.boxShadow='0 0 8px '+col;
+  $('vtagtext').textContent=tag;
+  $('vmsg').textContent=msg;
+
+  // reverse-solve: close rate needed to hit OTE (holding everything else)
+  const capacityComm = shown*perComm; // earnings at 100% close
+  if(ote>0 && capacityComm>0){
+    const needClose = ote/capacityComm; // fraction
+    if(needClose<=1){
+      $('reveal').innerHTML='You\'d need to close <b>'+(Math.round(needClose*1000)/10)+'%</b> of the calls that show — vs the <b>'+Math.round(close*100)+'%</b> you entered.';
+    } else {
+      const needDeals = ote/perComm;
+      $('reveal').innerHTML='Impossible at this volume. Even closing <b>100%</b> tops out at '+fmt(capacityComm)+'/mo. You\'d need ~<b>'+(Math.round(needDeals*10)/10)+' deals</b>, so more booked calls or a bigger ticket.';
+    }
+  } else {
+    $('reveal').textContent='Add deal size, calls and commission to see what it would take.';
+  }
+}
+// read CSS var helper
+function var0(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+
+ins.forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
